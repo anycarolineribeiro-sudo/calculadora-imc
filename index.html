@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora IMC</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe8f1, #e4f4ff);
+  min-height: 100vh;
+  padding: 30px 15px;
+  color: #65566b;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.heart {
+  font-size: 45px;
+  color: #e99abd;
+}
+
+.header h1 {
+  color: #d77da7;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.header p {
+  color: #8c91b3;
+}
+
+.card, .info {
+  background: #fff;
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px #c9b9d633;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  text-align: center;
+  color: #cf81a7;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #9992a9;
+}
+
+.gender {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.gender-btn {
+  flex: 1;
+  padding: 14px 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.female {
+  background: #fff0f6;
+  color: #cf78a2;
+}
+
+.male {
+  background: #eaf6ff;
+  color: #669fc5;
+}
+
+.female.active {
+  border-color: #e99abd;
+}
+
+.male.active {
+  border-color: #8dc7eb;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: 600;
+  color: #76657e;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #f0e7f0;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+  background: #fcfaff;
+}
+
+input:focus {
+  border-color: #e9a5c4;
+}
+
+.calculate {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #e9a4c4, #a8d5f0);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.calculate:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  background: #fff1f7;
+}
+
+.result h2 {
+  color: #cb77a1;
+}
+
+.imc-value {
+  font-size: 42px;
+  font-weight: bold;
+  color: #8ebcdb;
+  margin: 12px;
+}
+
+.classification {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ce83a8;
+}
+
+#mensagem {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.reset {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: #9b91aa;
+  cursor: pointer;
+}
+
+.info h3 {
+  color: #cf81a7;
+  margin-bottom: 15px;
+}
+
+.info-item {
+  padding: 11px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #f5f8ff;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #a78da8;
+  padding: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .card, .info {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="header">
+    <div class="heart">♡</div>
+    <h1>Calculadora IMC</h1>
+    <p>Descubra seu índice de massa corporal</p>
+  </div>
+
+  <section class="card">
+
+    <h2>Vamos começar!</h2>
+    <p class="subtitle">Selecione seu sexo</p>
+
+    <div class="gender">
+      <button class="gender-btn female active"
+        onclick="selecionarSexo('feminino', this)">
+        ♀ Feminino
+      </button>
+
+      <button class="gender-btn male"
+        onclick="selecionarSexo('masculino', this)">
+        ♂ Masculino
+      </button>
+    </div>
+
+    <label for="peso">Peso (kg)</label>
+    <input type="number" id="peso"
+      placeholder="Ex.: 65" min="1" step="0.1">
+
+    <label for="altura">Altura (m)</label>
+    <input type="number" id="altura"
+      placeholder="Ex.: 1.65" min="0.5"
+      max="2.8" step="0.01">
+
+    <label for="idade">Idade (anos)</label>
+    <input type="number" id="idade"
+      placeholder="Ex.: 25" min="2" max="120">
+
+    <button class="calculate" onclick="calcularIMC()">
+      Calcular meu IMC ✨
+    </button>
+
+    <div id="resultado" class="result hidden">
+      <h2>Seu resultado 💗</h2>
+      <div id="valorIMC" class="imc-value"></div>
+      <div id="classificacao" class="classification"></div>
+      <p id="mensagem"></p>
+    </div>
+
+    <button class="reset" onclick="limpar()">
+      Limpar dados
+    </button>
+
+  </section>
+
+  <section class="info">
+    <h3>Classificação do IMC</h3>
+    <div class="info-item">Abaixo de 18,5 — Abaixo do peso</div>
+    <div class="info-item">18,5 a 24,9 — Peso normal</div>
+    <div class="info-item">25 a 29,9 — Sobrepeso</div>
+    <div class="info-item">30 a 34,9 — Obesidade grau I</div>
+    <div class="info-item">35 a 39,9 — Obesidade grau II</div>
+    <div class="info-item">40 ou mais — Obesidade grau III</div>
+  </section>
+
+  <footer>
+    Feito com carinho ♡
+  </footer>
+
+</main>
+
+<script>
+let sexoSelecionado = 'feminino';
+
+function selecionarSexo(sexo, botao) {
+  sexoSelecionado = sexo;
+
+  document.querySelectorAll('.gender-btn')
+    .forEach(btn => btn.classList.remove('active'));
+
+  botao.classList.add('active');
+}
+
+function calcularIMC() {
+  const peso = parseFloat(
+    document.getElementById('peso').value
+  );
+
+  const altura = parseFloat(
+    document.getElementById('altura').value
+  );
+
+  const idade = parseInt(
+    document.getElementById('idade').value
+  );
+
+  if (!peso || !altura || !idade ||
+      peso <= 0 || altura < 0.5 ||
+      altura > 2.8 || idade < 2 || idade > 120) {
+    alert('Preencha todos os campos corretamente!');
+    return;
+  }
+
+  const imc = peso / (altura * altura);
+
+  let classificacao = '';
+  let mensagem = '';
+
+  if (idade < 20) {
+    classificacao = 'Avaliação por idade necessária';
+    mensagem = 'Para crianças e adolescentes, o IMC deve ser interpretado por curvas específicas de idade e sexo.';
+  } else if (imc < 18.5) {
+    classificacao = 'Abaixo do peso';
+    mensagem = 'Busque orientação profissional para avaliar sua saúde nutricional.';
+  } else if (imc < 25) {
+    classificacao = 'Peso normal';
+    mensagem = 'Sua classificação está na faixa de peso considerada adequada.';
+  } else if (imc < 30) {
+    classificacao = 'Sobrepeso';
+    mensagem = 'Cuide da sua saúde e procure orientação individualizada.';
+  } else if (imc < 35) {
+    classificacao = 'Obesidade grau I';
+    mensagem = 'Uma avaliação profissional pode ajudar a cuidar da sua saúde.';
+  } else if (imc < 40) {
+    classificacao = 'Obesidade grau II';
+    mensagem = 'Procure acompanhamento de um profissional de saúde.';
+  } else {
+    classificacao = 'Obesidade grau III';
+    mensagem = 'É importante buscar acompanhamento profissional.';
+  }
+
+  document.getElementById('valorIMC').textContent =
+    imc.toFixed(2).replace('.', ',');
+
+  document.getElementById('classificacao').textContent =
+    classificacao;
+
+  document.getElementById('mensagem').textContent =
+    mensagem;
+
+  document.getElementById('resultado')
+    .classList.remove('hidden');
+}
+
+function limpar() {
+  document.getElementById('peso').value = '';
+  document.getElementById('altura').value = '';
+  document.getElementById('idade').value = '';
+
+  document.getElementById('resultado')
+    .classList.add('hidden');
+}
+</script>
+
+</body>
+</html>
